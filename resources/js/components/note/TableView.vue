@@ -12,8 +12,7 @@
             <li v-for="note in notes" :key="note.id" @click="openEditor(note.id)">
                 <div class="flex gap-1 text-left">
                     <div class="flex-1">
-                        {{ (note.month + 1).toFixed().padStart(2, '0') }}
-                        /{{ note.year }}
+                        {{ (note.month + 1).toFixed().padStart(2, '0') }}/{{ note.year }}
                     </div>
                     <div class="flex-2">{{ note.category }}</div>
                     <div class="flex-3">{{ note.poste }}</div>
@@ -34,7 +33,7 @@ import { computed } from 'vue';
 
 import { useEditor } from '@/composables/useEditor';
 import { useNotes } from '@/composables/useNotes';
-import { currencyFormatter } from '@/lib/utils';
+import { currencyFormatter } from '@/lib/helpers';
 
 const { notesFiltered } = useNotes();
 

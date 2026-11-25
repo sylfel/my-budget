@@ -69,6 +69,13 @@ export const useFilters = () => {
         return dateFormatter.format(endDate.value.toDate(getLocalTimeZone()));
     });
 
+    const isOnlyOneMonthSelected = computed(() => {
+        return startDate.value
+            && endDate.value
+            && startDate.value.year === endDate.value.year
+            && startDate.value.month === endDate.value.month;
+    });
+
     return {
         usePeriod,
         startDate,
@@ -77,5 +84,6 @@ export const useFilters = () => {
         endDateFilter,
         startDateFormatted,
         endDateFormatted,
+        isOnlyOneMonthSelected
     };
 };

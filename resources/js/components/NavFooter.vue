@@ -6,7 +6,7 @@ import {
     SidebarMenuButton,
     SidebarMenuItem,
 } from '@/components/ui/sidebar';
-import { toUrl } from '@/lib/utils';
+import { toUrl } from '@/lib/helpers';
 import type { NavItem } from '@/types';
 
 type Props = {

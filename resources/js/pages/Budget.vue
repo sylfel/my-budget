@@ -10,6 +10,8 @@ import { useFilters } from '@/composables/useFilters';
 import { home } from '@/wayfinder/routes';
 import { useEditor } from '@/composables/useEditor';
 import Button from '@/components/ui/button/Button.vue';
+import CardView from '@/components/note/CardView.vue';
+import { PlusCircle } from '@lucide/vue';
 
 defineOptions({
     layout: {
@@ -57,10 +59,12 @@ const onNewNote = () => {
 
                     <Button @click="onNewNote()">
                         New note
+                        <PlusCircle />
                     </Button>
 
                 </div>
-                <TableView />
+                <!-- <TableView /> -->
+                <CardView />
             </div>
         </main>
         <Editor />

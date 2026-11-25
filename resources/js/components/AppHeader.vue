@@ -25,7 +25,7 @@ import {
 import UserMenuContent from '@/components/UserMenuContent.vue';
 import { useCurrentUrl } from '@/composables/useCurrentUrl';
 import { getInitials } from '@/composables/useInitials';
-import { toUrl } from '@/lib/utils';
+import { toUrl } from '@/lib/helpers';
 import type { BreadcrumbItem, NavItem } from '@/types';
 import { home, login, register } from '@/wayfinder/routes';
 
