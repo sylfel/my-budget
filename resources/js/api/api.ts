@@ -3,8 +3,8 @@ import { router } from '@inertiajs/vue3';
 import CategoryController from '@/wayfinder/App/Http/Controllers/CategoryController';
 import NoteController from '@/wayfinder/App/Http/Controllers/NoteController';
 import PosteController from '@/wayfinder/App/Http/Controllers/PosteController';
-import type { App } from '@/wayfinder/types';
 import UserController from '@/wayfinder/App/Http/Controllers/UserController';
+import type { App } from '@/wayfinder/types';
 
 type InertiaPayload = Record<string, FormDataConvertible>;
 

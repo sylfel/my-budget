@@ -24,8 +24,7 @@ const footerNavItems: NavItem[] = [];
         <SidebarHeader>
             <SidebarMenu>
                 <SidebarMenuItem>
-                    <SidebarMenuButton size="lg" as-child>
-                    </SidebarMenuButton>
+                    <SidebarMenuButton size="lg" as-child> </SidebarMenuButton>
                 </SidebarMenuItem>
             </SidebarMenu>
         </SidebarHeader>

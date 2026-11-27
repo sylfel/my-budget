@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\Role;
+use App\Http\Requests\UpdateBudgetRequest;
 use App\Models\Budget;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
@@ -40,8 +42,8 @@ class BudgetController extends Controller
     {
         Gate::authorize('view', $budget);
 
-        return Inertia::render('Budget', [
-            'budgetId' => $budget->id,
+        return Inertia::render('budget/Budget', [
+            'budget' => $budget,
         ]);
     }
 
@@ -50,15 +52,28 @@ class BudgetController extends Controller
      */
     public function edit(Budget $budget)
     {
-        //
+        Gate::authorize('view', $budget);
+
+        return Inertia::render('budget/Edit', [
+            'budget' => $budget,
+            'users' => $budget->users()->withPivot('role')->get(),
+            'categories' => $budget->categories()->get(),
+            'roles' => Role::cases(),
+        ]);
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Budget $budget)
+    public function update(UpdateBudgetRequest $request, Budget $budget)
     {
-        //
+        Gate::authorize('update', $budget);
+
+        $validated = $request->validated();
+        $budget->update($validated);
+
+        return to_route('budget', ['budget' => $budget]);
+
     }
 
     /**

@@ -5,6 +5,8 @@ import AppShell from '@/components/AppShell.vue';
 import { Toaster } from '@/components/ui/sonner';
 import type { BreadcrumbItem } from '@/types';
 
+import 'vue-sonner/style.css';
+
 type Props = {
     breadcrumbs?: BreadcrumbItem[];
 };

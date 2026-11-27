@@ -11,7 +11,7 @@ class PosteController extends Controller
     public function show(Budget $budget)
     {
         Gate::authorize('view', $budget);
-        
+
         return Poste::whereRelation('category', 'budget_id', $budget->id)->get();
     }
 }

@@ -33,7 +33,7 @@
                         >
                             <MonthPickerCellTrigger
                                 :month="month"
-                                class="focus:shadow-green10 hover:bg-green5 relative flex size-12 items-center justify-center rounded-lg text-sm font-normal whitespace-nowrap text-black outline-none before:absolute before:top-1 before:hidden before:size-1 before:rounded-full before:bg-white focus:shadow-[0_0_0_2px] data-selected:bg-amber-600 data-[disabled]:text-black/30 data-[selected]:text-white data-[today]:before:block data-[today]:before:bg-amber-600 data-[unavailable]:pointer-events-none data-[unavailable]:text-black/30 data-[unavailable]:line-through"
+                                class="focus:shadow-green10 hover:bg-green5 relative flex size-12 items-center justify-center rounded-lg text-sm font-normal whitespace-nowrap text-black outline-none before:absolute before:top-1 before:hidden before:size-1 before:rounded-full before:bg-white focus:shadow-[0_0_0_2px] data-[disabled]:text-black/30 data-[selected]:text-white data-[today]:before:block data-[today]:before:bg-amber-600 data-[unavailable]:pointer-events-none data-[unavailable]:text-black/30 data-[unavailable]:line-through data-selected:bg-amber-600"
                             />
                         </MonthPickerCell>
                     </MonthPickerGridRow>

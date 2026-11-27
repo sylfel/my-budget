@@ -70,7 +70,7 @@ function createBudgetNotesCollection(budgetId: number) {
                         return createNote(budgetId, mutation.modified);
                     }),
                 );
-                await collection.utils.refetch()
+                await collection.utils.refetch();
             },
 
             onDelete: async ({ transaction, collection }) => {
@@ -79,8 +79,7 @@ function createBudgetNotesCollection(budgetId: number) {
                         return removeNote(budgetId, mutation.original.id);
                     }),
                 );
-                await collection.utils.refetch()
-
+                await collection.utils.refetch();
             },
 
             onUpdate: async ({ transaction, collection }) => {
@@ -93,8 +92,7 @@ function createBudgetNotesCollection(budgetId: number) {
                         );
                     }),
                 );
-                await collection.utils.refetch()
-
+                await collection.utils.refetch();
             },
         }),
     );

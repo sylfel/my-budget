@@ -4,7 +4,7 @@
             <SheetHeader>
                 <SheetTitle>{{
                     isCreate ? 'New note' : 'Edit note'
-                    }}</SheetTitle>
+                }}</SheetTitle>
                 <SheetDescription>
                     {{
                         isCreate
@@ -14,12 +14,19 @@
                 </SheetDescription>
             </SheetHeader>
 
-            <div v-if="currentNote" class="grid flex-1 auto-rows-min gap-6 overflow-auto px-4">
+            <div
+                v-if="currentNote"
+                class="grid flex-1 auto-rows-min gap-6 overflow-auto px-4"
+            >
                 <div class="grid gap-3">
                     <Label>Period</Label>
                     <Popover>
                         <PopoverTrigger as-child>
-                            <Button type="button" variant="outline" class="w-full justify-between">
+                            <Button
+                                type="button"
+                                variant="outline"
+                                class="w-full justify-between"
+                            >
                                 {{ noteDateLabel }}
                             </Button>
                         </PopoverTrigger>
@@ -36,12 +43,19 @@
 
                 <div class="grid gap-3">
                     <Label for="note-category">Category</Label>
-                    <Select :model-value="currentNote.category_id ?? undefined" @update:model-value="onCategoryChange">
+                    <Select
+                        :model-value="currentNote.category_id ?? undefined"
+                        @update:model-value="onCategoryChange"
+                    >
                         <SelectTrigger id="note-category" class="w-full">
                             <SelectValue placeholder="Select a category" />
                         </SelectTrigger>
                         <SelectContent>
-                            <SelectItem v-for="category in categories" :key="category.id" :value="category.id">
+                            <SelectItem
+                                v-for="category in categories"
+                                :key="category.id"
+                                :value="category.id"
+                            >
                                 {{ category.label }}
                             </SelectItem>
                         </SelectContent>
@@ -51,13 +65,20 @@
 
                 <div class="grid gap-3">
                     <Label for="note-poste">Poste</Label>
-                    <Select :model-value="currentNote.poste_id ?? undefined" @update:model-value="onPosteChange"
-                        :disabled="!postesReady || availablePostes.length === 0">
+                    <Select
+                        :model-value="currentNote.poste_id ?? undefined"
+                        @update:model-value="onPosteChange"
+                        :disabled="!postesReady || availablePostes.length === 0"
+                    >
                         <SelectTrigger id="note-poste" class="w-full">
                             <SelectValue placeholder="Select a poste" />
                         </SelectTrigger>
                         <SelectContent>
-                            <SelectItem v-for="poste in availablePostes" :key="poste.id" :value="poste.id">
+                            <SelectItem
+                                v-for="poste in availablePostes"
+                                :key="poste.id"
+                                :value="poste.id"
+                            >
                                 {{ poste.label }}
                             </SelectItem>
                         </SelectContent>
@@ -67,26 +88,42 @@
 
                 <div class="grid gap-3">
                     <Label for="note-label">Label</Label>
-                    <Input id="note-label" :model-value="currentNote.label ?? ''" @update:model-value="onLabelChange"
-                        placeholder="Rent, groceries..." />
+                    <Input
+                        id="note-label"
+                        :model-value="currentNote.label ?? ''"
+                        @update:model-value="onLabelChange"
+                        placeholder="Rent, groceries..."
+                    />
                     <InputError :message="fieldError('label')" />
                 </div>
 
                 <div class="grid gap-3">
                     <Label for="note-price">Price</Label>
-                    <Input id="note-price" type="number" :model-value="(currentNote.price ?? 0) / 100" step="0.01"
-                        @update:model-value="onPriceChange" />
+                    <Input
+                        id="note-price"
+                        type="number"
+                        :model-value="(currentNote.price ?? 0) / 100"
+                        step="0.01"
+                        @update:model-value="onPriceChange"
+                    />
                     <InputError :message="fieldError('price')" />
                 </div>
 
                 <div class="grid gap-3">
                     <Label for="note-category">User</Label>
-                    <Select :model-value="currentNote.user_id ?? undefined" @update:model-value="onUserChange">
+                    <Select
+                        :model-value="currentNote.user_id ?? undefined"
+                        @update:model-value="onUserChange"
+                    >
                         <SelectTrigger id="note-user" class="w-full">
                             <SelectValue placeholder="Select a user" />
                         </SelectTrigger>
                         <SelectContent>
-                            <SelectItem v-for="user in users" :key="user.id" :value="user.id">
+                            <SelectItem
+                                v-for="user in users"
+                                :key="user.id"
+                                :value="user.id"
+                            >
                                 {{ user.name }}
                             </SelectItem>
                         </SelectContent>
@@ -95,14 +132,16 @@
                 </div>
             </div>
 
-            <SheetFooter class="mt-4 flex-col items-stretch gap-2 sm:items-stretch">
+            <SheetFooter
+                class="mt-4 flex-col items-stretch gap-2 sm:items-stretch"
+            >
                 <Button type="button" :disabled="isSaving" @click="submit">
                     {{
                         isSaving
                             ? 'Saving...'
                             : isCreate
-                                ? 'Create note'
-                                : 'Save changes'
+                              ? 'Create note'
+                              : 'Save changes'
                     }}
                 </Button>
 
@@ -113,8 +152,11 @@
                 <div v-if="!isCreate">
                     <Dialog v-model:open="confirmDeleteOpen">
                         <DialogTrigger as-child>
-                            <Button variant="ghost" size="sm"
-                                class="w-full text-destructive hover:bg-destructive/10 hover:text-destructive">
+                            <Button
+                                variant="ghost"
+                                size="sm"
+                                class="w-full text-destructive hover:bg-destructive/10 hover:text-destructive"
+                            >
                                 Delete
                             </Button>
                         </DialogTrigger>
@@ -127,7 +169,11 @@
                                 <DialogClose as-child>
                                     <Button variant="secondary">Cancel</Button>
                                 </DialogClose>
-                                <Button variant="destructive" :disabled="isDeleting" @click="handleDelete">
+                                <Button
+                                    variant="destructive"
+                                    :disabled="isDeleting"
+                                    @click="handleDelete"
+                                >
                                     {{
                                         isDeleting
                                             ? 'Removing...'
@@ -148,6 +194,7 @@ import { usePage } from '@inertiajs/vue3';
 import { getLocalTimeZone, today } from '@internationalized/date';
 import type { DateValue } from '@internationalized/date';
 import { useLiveQuery } from '@tanstack/vue-db';
+import type { AcceptableValue } from 'reka-ui';
 import { computed, ref, watch } from 'vue';
 import { toast } from 'vue-sonner';
 import MonthSelector from '@/components/filter/MonthSelector.vue';
@@ -180,12 +227,15 @@ import SheetDescription from '../ui/sheet/SheetDescription.vue';
 import SheetFooter from '../ui/sheet/SheetFooter.vue';
 import SheetHeader from '../ui/sheet/SheetHeader.vue';
 import SheetTitle from '../ui/sheet/SheetTitle.vue';
-import { AcceptableValue } from 'reka-ui';
 
 const { editorSheet, currentNoteId, closeEditor, initialData } = useEditor();
 const page = usePage();
-const { categoriesCollection, postesCollection, notesCollection, usersCollection } =
-    useCollections();
+const {
+    categoriesCollection,
+    postesCollection,
+    notesCollection,
+    usersCollection,
+} = useCollections();
 const confirmDeleteOpen = ref(false);
 const isDeleting = ref(false);
 const isSaving = ref(false);
@@ -281,9 +331,7 @@ const clearFieldError = (field: string) => {
 };
 
 const { data: users } = useLiveQuery((q) => {
-    return q
-        .from({ user: usersCollection })
-        .orderBy(({ user }) => user.name);
+    return q.from({ user: usersCollection }).orderBy(({ user }) => user.name);
 });
 
 const { data: categories } = useLiveQuery((q) => {
@@ -393,11 +441,12 @@ const onUserChange = (value: AcceptableValue) => {
     if (!currentNote.value) {
         return;
     }
+
     if (typeof value !== 'number') {
         return;
     }
 
-    currentNote.value.user_id = value
+    currentNote.value.user_id = value;
     clearFieldError('user_id');
 };
 
@@ -412,7 +461,7 @@ const submit = async () => {
         category_id: Number(currentNote.value.category_id ?? 0),
         poste_id:
             currentNote.value.poste_id === null ||
-                currentNote.value.poste_id === undefined
+            currentNote.value.poste_id === undefined
                 ? null
                 : Number(currentNote.value.poste_id),
         year: Number(currentNote.value.year),
@@ -459,12 +508,12 @@ const submit = async () => {
         const message =
             error && typeof error === 'object'
                 ? (Object.values(error as Record<string, unknown>)
-                    .flatMap((value) =>
-                        Array.isArray(value) ? value : [value],
-                    )
-                    .find(
-                        (value): value is string => typeof value === 'string',
-                    ) ?? 'Unable to save the note.')
+                      .flatMap((value) =>
+                          Array.isArray(value) ? value : [value],
+                      )
+                      .find(
+                          (value): value is string => typeof value === 'string',
+                      ) ?? 'Unable to save the note.')
                 : 'Unable to save the note.';
 
         toast.error(message);

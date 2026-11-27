@@ -8,17 +8,28 @@
                 <div>{{ currencyFormatter.format(total / 100) }}</div>
             </div>
         </div>
-        <ul class="[&>li]:p-2 [&>li]:hover:cursor-pointer [&>li]:hover:bg-amber-100">
-            <li v-for="note in notes" :key="note.id" @click="openEditor(note.id)">
+        <ul
+            class="[&>li]:p-2 [&>li]:hover:cursor-pointer [&>li]:hover:bg-amber-100"
+        >
+            <li
+                v-for="note in notes"
+                :key="note.id"
+                @click="openEditor(note.id)"
+            >
                 <div class="flex gap-1 text-left">
                     <div class="flex-1">
-                        {{ (note.month + 1).toFixed().padStart(2, '0') }}/{{ note.year }}
+                        {{ (note.month + 1).toFixed().padStart(2, '0') }}/{{
+                            note.year
+                        }}
                     </div>
                     <div class="flex-2">{{ note.category }}</div>
                     <div class="flex-3">{{ note.poste }}</div>
                     <div class="flex-4">{{ note.label }}</div>
                     <div class="flex-1">{{ note.user_name }}</div>
-                    <div class="flex-1 text-right" :class="{ 'bg-green-100': note.credit }">
+                    <div
+                        class="flex-1 text-right"
+                        :class="{ 'bg-green-100': note.credit }"
+                    >
                         {{ currencyFormatter.format(note.price / 100) }}
                     </div>
                 </div>
@@ -59,6 +70,4 @@ const { data: result } = useLiveQuery(
 const total = computed(() => result.value?.total || 0);
 
 const { openEditor } = useEditor();
-
-
 </script>

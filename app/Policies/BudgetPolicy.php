@@ -2,7 +2,9 @@
 
 namespace App\Policies;
 
+use App\Enums\Role;
 use App\Models\Budget;
+use App\Models\BudgetUser;
 use App\Models\User;
 
 class BudgetPolicy
@@ -36,7 +38,10 @@ class BudgetPolicy
      */
     public function update(User $user, Budget $budget): bool
     {
-        return false;
+        return BudgetUser::where('user_id', $user->id)
+            ->where('budget_id', $budget->id)
+            ->whereIn('role', [Role::OWNER, Role::WRITER])
+            ->exists();
     }
 
     /**
