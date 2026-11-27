@@ -10,26 +10,54 @@
                 </Button>
             </CardAction>
         </CardHeader>
-        <CardContent class="flex-1 pt-1">
+        <CardContent class="flex-1 pt-1 overflow-auto max-h-80">
             <span v-if="isLoadingNotes">Loading notes...</span>
             <ul v-else>
-                <li v-for="note in notes" :key="note.id" @click="openEditor(note.id)">
-                    <div class="flex gap-1 text-left">
-                        <div v-if="!isOnlyOneMonthSelected" class="flex-1">
-                            {{ (note.month + 1).toFixed().padStart(2, '0') }}/{{ note.year }}
+                <template v-for="[poste, notes] in notesByPoste" :key="poste">
+                    <li v-if="notes.length > 1">
+                        <div class="flex gap-1text-left px-2 font-semibold">
+                            <div class=""> {{ poste }}</div>
+                            <div class="flex-1 text-right">
+                                {{ currencyFormatter.format(sumPoste(notes) / 100) }}
+                            </div>
                         </div>
-                        <div v-if="note.poste" class="flex-3">{{ note.poste }}</div>
-                        <div class="flex-4">{{ note.label }}</div>
-                        <!-- <div class="flex-1">{{ note.user_name }}</div> -->
-                        <div class="flex-1 text-right" :class="{ 'bg-green-100': note.credit }">
-                            {{ currencyFormatter.format(note.price / 100) }}
+                    </li>
+                    <template v-for="note in notes" :key="note.id">
+                        <li @click="openEditor(note.id)" class="cursor-pointer hover:bg-primary-foreground">
+                            <div class="flex gap-1 text-left  px-2 ">
+                                <div v-if="!isOnlyOneMonthSelected" class="flex-1">
+                                    {{ (note.month + 1).toFixed().padStart(2, '0') }}/{{ note.year }}
+                                </div>
+                                <div v-if="notes.length == 1" class="flex-3">{{ note.poste }}</div>
+                                <div v-if="note.label"class="flex-4 italic ps-2">{{ note.label }}</div>
+                                <div class="flex-1 text-right" :class="{ 'bg-green-100': note.credit }">
+                                    {{ currencyFormatter.format(note.price / 100) }}
+                                </div>
+                            </div>
+                        </li>
+                    </template>
+                </template>
+                <template v-for="note in notesWitoutPoste" :key="note.id">
+                    <li @click="openEditor(note.id)" class="cursor-pointer hover:bg-primary-foreground">
+                        <div class="flex gap-1 text-left px-2 ">
+                            <div v-if="!isOnlyOneMonthSelected" class="flex-1">
+                                {{ (note.month + 1).toFixed().padStart(2, '0') }}/{{ note.year }}
+                            </div>
+                            <div class="flex-4">{{ note.label }}</div>
+                            <div class="flex-1 text-right" :class="{ 'bg-green-100': note.credit }">
+                                {{ currencyFormatter.format(note.price / 100) }}
+                            </div>
                         </div>
-                    </div>
-                </li>
+                    </li>
+                </template>
             </ul>
         </CardContent>
-        <!-- <CardFooter>
-        </CardFooter> -->
+        <CardFooter class="border-t bg-muted rounded-b-md">
+            <div class="flex gap-1 justify-between">
+                <span>{{ result?.count || 0 }} notes</span>
+                <span class="font-semibold">{{ currencyFormatter.format((total / 100)) }}</span>
+            </div>
+        </CardFooter>
     </Card>
 </template>
 
@@ -37,12 +65,13 @@
 import type { App } from '@/wayfinder/types';
 import { Card, CardHeader, CardTitle, CardContent, CardFooter, CardAction } from '../ui/card';
 import { useNotes } from '@/composables/useNotes';
-import { eq, useLiveQuery } from '@tanstack/vue-db';
+import { count, eq, sum, useLiveQuery } from '@tanstack/vue-db';
 import { currencyFormatter } from '@/lib/helpers';
 import { useEditor } from '@/composables/useEditor';
 import { PlusCircle } from '@lucide/vue';
 import { Button } from '../ui/button';
 import { useFilters } from '@/composables/useFilters';
+import { computed } from 'vue';
 const props = defineProps<{
     category: App.Models.Category;
 }>();
@@ -51,16 +80,44 @@ const { openEditor } = useEditor();
 
 const { notesFiltered } = useNotes();
 
-const { data: notes, isLoading: isLoadingNotes } = useLiveQuery(
+const { collection: notesByCategory } = useLiveQuery(
     (q) =>
         q
             .from({ n: notesFiltered.value })
-            .where(({ n }) => eq(n.category_id, props.category.id))
+            .where(({ n }) => eq(n.category_id, props.category.id)),
+    [notesFiltered, props.category.id],
+);
+
+const { data: notes, isLoading: isLoadingNotes } = useLiveQuery(
+    (q) =>
+        q
+            .from({ n: notesByCategory.value })
             .orderBy(({ n }) => n.category)
             .orderBy(({ n }) => n.poste)
             .orderBy(({ n }) => n.label),
-    [notesFiltered],
+    [notesByCategory],
 );
+
+const notesByPoste = computed(() => {
+    const withPostes = notes.value.filter(n => n.poste_id);
+    if (withPostes.length == 0) return []
+    return Map.groupBy(notes.value, (n) => n.poste)
+})
+
+const notesWitoutPoste = computed(() => {
+    return notes.value.filter(n => !n.poste_id);
+})
+
+const { data: result } = useLiveQuery(
+    (q) =>
+        q
+            .from({ n: notesByCategory.value })
+            .select(({ n }) => ({ total: sum(n.price), count: count(n.id) }))
+            .findOne(),
+    [notesByCategory],
+);
+
+const total = computed(() => result.value?.total || 0);
 
 const { openCreateEditor } = useEditor();
 const { startDate, isOnlyOneMonthSelected } = useFilters();
@@ -72,5 +129,9 @@ const onNewNote = () => {
         category_id: props.category.id,
     });
 };
+
+const sumPoste = (notes: { price: number }[]) => {
+    return notes.reduce((sum, note) => sum + note.price, 0);
+}
 
 </script>

@@ -1,4 +1,10 @@
 
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/*
+  ---break---
+*/
+
 /*
   ---break---
 */
@@ -112,12 +118,12 @@
     --popover: oklch(1 0 0);
     --popover-foreground: oklch(0.147 0.004 49.3);
     --primary: oklch(58.43% 0.16407 289.001);
-    --primary-foreground: oklch(0.987 0.022 95.277);
+    --primary-foreground: oklch(95.178% 0.01277 305.752);
     --secondary: oklch(0.967 0.001 286.375);
     --secondary-foreground: oklch(0.21 0.006 285.885);
     --muted: oklch(0.96 0.002 17.2);
     --muted-foreground: oklch(0.547 0.021 43.1);
-    --accent: oklch(0.555 0.163 48.998);
+    --accent: oklch(37.718% 0.23743 274.853);
     --accent-foreground: oklch(0.987 0.022 95.277);
     --destructive: oklch(0.577 0.245 27.325);
     --destructive-foreground: hsl(0 0% 98%);
@@ -132,9 +138,9 @@
     --radius: 0.45rem;
     --sidebar-background: hsl(0 0% 98%);
     --sidebar-foreground: oklch(0.147 0.004 49.3);
-    --sidebar-primary: oklch(0.666 0.179 58.318);
+    --sidebar-primary: oklch(51.675% 0.21536 274.412);
     --sidebar-primary-foreground: oklch(0.987 0.022 95.277);
-    --sidebar-accent: oklch(0.555 0.163 48.998);
+    --sidebar-accent: oklch(49.821% 0.16117 254.49);
     --sidebar-accent-foreground: oklch(0.987 0.022 95.277);
     --sidebar-border: oklch(0.922 0.005 34.3);
     --sidebar-ring: oklch(0.714 0.014 41.2);
