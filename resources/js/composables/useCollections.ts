@@ -120,6 +120,7 @@ export const useCollections = () => {
     postesCollection.createIndex((row) => row.id);
     notesCollection = db.collection(createBudgetNotesCollection(budgetId));
     notesCollection.createIndex((row) => row.category_id);
+    notesCollection.createIndex((row) => row.year_month);
 
     return {
         usersCollection,

@@ -38,8 +38,8 @@ const { startDate, endDate } = useFilters();
 
 onMounted(() => {
     // TODO : use URL Params ?
-    startDate.value = today(getLocalTimeZone()).set({ day: 1, month: 1 });
-    endDate.value = startDate.value.add({ years: 1 });
+    startDate.value = today(getLocalTimeZone()).set({ day: 1 });
+    endDate.value = startDate.value.copy();
 });
 
 const { openCreateEditor } = useEditor();
